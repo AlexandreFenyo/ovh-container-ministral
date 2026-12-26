@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comparaison négative fine-tuning</title>
+  <style>
+    :root {
+      --bg: #08101d;
+      --panel: rgba(15, 23, 42, 0.82);
+      --panel-2: rgba(15, 23, 42, 0.94);
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --border: #26324f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.28), transparent 34%),
+        radial-gradient(circle at top right, rgba(239, 68, 68, 0.18), transparent 30%),
+        linear-gradient(180deg, #050913 0, var(--bg) 56%, #050913 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .wrap {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      color: var(--muted);
+      max-width: 1160px;
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+    .card .k {
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .card .v {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .section {
+      margin-top: 18px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+    }
+    .section h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+    .section p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .svg-wrap {
+      overflow: auto;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      text-align: right;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+    }
+    .delta.up { color: #86efac; }
+    .delta.down { color: #fca5a5; }
+    .footer {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 14px;
+    }
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 760px) {
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Comparaison des validations négatives</h1>
+    <div class="subtitle">
+      Le rapport compare <strong>results-gpt-no-thinking-negative.log</strong> et <strong>results-gpt-thinking-negative.log</strong> sur les mêmes checkpoints.
+      Le premier a été obtenu sans thinking explicite pendant le fine-tuning, le second avec thinking fourni.
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="k">Base sans thinking</div>
+        <div class="v">0.00%</div>
+      </div>
+      <div class="card">
+        <div class="k">Base avec thinking</div>
+        <div class="v">0.00%</div>
+      </div>
+      <div class="card">
+        <div class="k">Meilleur gain</div>
+        <div class="v">checkpoint-378 (+14.52 pts)</div>
+      </div>
+      <div class="card">
+        <div class="k">Pire écart</div>
+        <div class="v">checkpoint-252 (-53.23 pts)</div>
+      </div>
+      <div class="card">
+        <div class="k">Final sans / avec</div>
+        <div class="v">80.65% / 79.03%</div>
+      </div>
+      <div class="card">
+        <div class="k">Meilleur absolu</div>
+        <div class="v">checkpoint-315 (90.32%)</div>
+      </div>
+    </div>
+
+    <div class="columns">
+      <div class="section">
+        <h2>Courbes par checkpoint</h2>
+        <p>Deux séries sur la même échelle: bleu sans thinking, rouge avec thinking. Le tracé permet de voir immédiatement les ruptures de comportement selon les checkpoints.</p>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 1060 560" role="img" aria-label="Accuracy comparison across checkpoints">
+<rect x="0" y="0" width="100%" height="100%" fill="white"/>
+<line x1="82.00" y1="28" x2="82.00" y2="476" stroke="#e5e7eb" stroke-width="1"/>
+<text x="82.00" y="510" text-anchor="middle" font-size="12" fill="#6b7280">0</text>
+<line x1="187.33" y1="28" x2="187.33" y2="476" stroke="#e5e7eb" stroke-width="1"/>
+<text x="187.33" y="510" text-anchor="middle" font-size="12" fill="#6b7280">63</text>
+<line x1="292.67" y1="28" x2="292.67" y2="476" stroke="#e5e7eb" stroke-width="1"/>
+<text x="292.67" y="510" text-anchor="middle" font-size="12" fill="#6b7280">126</text>
+<line x1="398.00" y1="28" x2="398.00" y2="476" stroke="#e5e7eb" stroke-width="1"/>
+<text x="398.00" y="510" text-anchor="middle" font-size="12" fill="#6b7280">189</text>
+<line x1="503.33" y1="28" x2="503.33" y2="476" stroke="#e5e7eb" stroke-width="1"/>
+<text x="503.33" y="510" text-anchor="middle" font-size="12" fill="#6b7280">252</text>
+<line x1="608.67" y1="28" x2="608.67" y2="476" stroke="#e5e7eb" stroke-width="1"/>
+<text x="608.67" y="510" text-anchor="middle" font-size="12" fill="#6b7280">315</text>
+<line x1="714.00" y1="28" x2="714.00" y2="476" stroke="#e5e7eb" stroke-width="1"/>
+<text x="714.00" y="510" text-anchor="middle" font-size="12" fill="#6b7280">378</text>
+<line x1="819.33" y1="28" x2="819.33" y2="476" stroke="#e5e7eb" stroke-width="1"/>
+<text x="819.33" y="510" text-anchor="middle" font-size="12" fill="#6b7280">441</text>
+<line x1="924.67" y1="28" x2="924.67" y2="476" stroke="#e5e7eb" stroke-width="1"/>
+<text x="924.67" y="510" text-anchor="middle" font-size="12" fill="#6b7280">504</text>
+<line x1="1030.00" y1="28" x2="1030.00" y2="476" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1030.00" y="510" text-anchor="middle" font-size="12" fill="#6b7280">567</text>
+<line x1="82" y1="476.00" x2="1030" y2="476.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="480.00" text-anchor="end" font-size="12" fill="#6b7280">0%</text>
+<line x1="82" y1="364.00" x2="1030" y2="364.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="368.00" text-anchor="end" font-size="12" fill="#6b7280">25%</text>
+<line x1="82" y1="252.00" x2="1030" y2="252.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="256.00" text-anchor="end" font-size="12" fill="#6b7280">50%</text>
+<line x1="82" y1="140.00" x2="1030" y2="140.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="144.00" text-anchor="end" font-size="12" fill="#6b7280">75%</text>
+<line x1="82" y1="28.00" x2="1030" y2="28.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="70" y="32.00" text-anchor="end" font-size="12" fill="#6b7280">100%</text>
+<line x1="82" y1="476" x2="1030" y2="476" stroke="#111827" stroke-width="1.5"/>
+<line x1="82" y1="28" x2="82" y2="476" stroke="#111827" stroke-width="1.5"/>
+<text x="556.00" y="540" text-anchor="middle" font-size="14" fill="#111827">Checkpoint</text>
+<text transform="translate(20 252.00) rotate(-90)" text-anchor="middle" font-size="14" fill="#111827">Exactitude négative</text>
+<circle cx="82.00" cy="476.00" r="6.5" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="90.00" y="466.00" font-size="12" fill="#1f2937">base</text>
+<circle cx="187.33" cy="476.00" r="6.5" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="195.33" y="466.00" font-size="12" fill="#1f2937">checkpoint-63</text>
+<circle cx="292.67" cy="345.95" r="6.5" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="300.67" y="335.95" font-size="12" fill="#1f2937">checkpoint-126</text>
+<circle cx="398.00" cy="230.32" r="6.5" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="406.00" y="220.32" font-size="12" fill="#1f2937">checkpoint-189</text>
+<circle cx="503.33" cy="150.84" r="6.5" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="511.33" y="140.84" font-size="12" fill="#1f2937">checkpoint-252</text>
+<circle cx="608.67" cy="56.90" r="6.5" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="616.67" y="46.90" font-size="12" fill="#1f2937">checkpoint-315</text>
+<circle cx="714.00" cy="150.84" r="6.5" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="722.00" y="140.84" font-size="12" fill="#1f2937">checkpoint-378</text>
+<circle cx="819.33" cy="114.69" r="6.5" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="827.33" y="104.69" font-size="12" fill="#1f2937">checkpoint-441</text>
+<circle cx="924.67" cy="107.48" r="6.5" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="932.67" y="97.48" font-size="12" fill="#1f2937">checkpoint-504</text>
+<circle cx="1030.00" cy="114.69" r="6.5" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="1038.00" y="104.69" font-size="12" fill="#1f2937">final</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="3" points="82.00,476.00 187.33,476.00 292.67,345.95 398.00,230.32 503.33,150.84 608.67,56.90 714.00,150.84 819.33,114.69 924.67,107.48 1030.00,114.69"/>
+<polyline fill="none" stroke="#ef4444" stroke-width="3" points="82.00,476.00 187.33,476.00 292.67,447.10 398.00,244.79 503.33,389.31 608.67,71.37 714.00,85.79 819.33,121.95 924.67,179.74 1030.00,121.95"/>
+<circle cx="82.00" cy="476.00" r="6.5" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="187.33" cy="476.00" r="6.5" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="292.67" cy="447.10" r="6.5" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="398.00" cy="244.79" r="6.5" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="503.33" cy="389.31" r="6.5" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="608.67" cy="71.37" r="6.5" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="714.00" cy="85.79" r="6.5" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="819.33" cy="121.95" r="6.5" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="924.67" cy="179.74" r="6.5" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="1030.00" cy="121.95" r="6.5" fill="#ef4444" stroke="white" stroke-width="2"/>
+<rect x="790" y="24" width="240" height="76" rx="14" fill="rgba(255,255,255,0.92)" stroke="#e5e7eb"/>
+<circle cx="814" cy="50" r="6" fill="#2563eb"/><text x="830" y="54" font-size="13" fill="#111827">Sans thinking</text>
+<circle cx="814" cy="76" r="6" fill="#ef4444"/><text x="830" y="80" font-size="13" fill="#111827">Avec thinking</text>
+</svg>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Projection 2D</h2>
+        <p>Chaque point compare directement les deux versions sur un checkpoint donné. La diagonale matérialise l'égalité parfaite entre les deux runs.</p>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 900 560" role="img" aria-label="Scatter plot comparing both fine-tuning versions">
+<rect x="0" y="0" width="100%" height="100%" fill="white"/>
+<line x1="92.00" y1="28" x2="92.00" y2="488" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="92" y1="488.00" x2="866" y2="488.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="92.00" y="518" text-anchor="middle" font-size="12" fill="#6b7280">0%</text>
+<text x="80" y="492.00" text-anchor="end" font-size="12" fill="#6b7280">0%</text>
+<line x1="285.50" y1="28" x2="285.50" y2="488" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="92" y1="373.00" x2="866" y2="373.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="285.50" y="518" text-anchor="middle" font-size="12" fill="#6b7280">25%</text>
+<text x="80" y="377.00" text-anchor="end" font-size="12" fill="#6b7280">25%</text>
+<line x1="479.00" y1="28" x2="479.00" y2="488" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="92" y1="258.00" x2="866" y2="258.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="479.00" y="518" text-anchor="middle" font-size="12" fill="#6b7280">50%</text>
+<text x="80" y="262.00" text-anchor="end" font-size="12" fill="#6b7280">50%</text>
+<line x1="672.50" y1="28" x2="672.50" y2="488" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="92" y1="143.00" x2="866" y2="143.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="672.50" y="518" text-anchor="middle" font-size="12" fill="#6b7280">75%</text>
+<text x="80" y="147.00" text-anchor="end" font-size="12" fill="#6b7280">75%</text>
+<line x1="866.00" y1="28" x2="866.00" y2="488" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="92" y1="28.00" x2="866" y2="28.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="866.00" y="518" text-anchor="middle" font-size="12" fill="#6b7280">100%</text>
+<text x="80" y="32.00" text-anchor="end" font-size="12" fill="#6b7280">100%</text>
+<line x1="92" y1="488" x2="866" y2="488" stroke="#111827" stroke-width="1.5"/>
+<line x1="92" y1="28" x2="92" y2="488" stroke="#111827" stroke-width="1.5"/>
+<line x1="92" y1="488" x2="866" y2="28" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="479.00" y="544" text-anchor="middle" font-size="14" fill="#111827">Sans thinking (%)</text>
+<text transform="translate(18 258.00) rotate(-90)" text-anchor="middle" font-size="14" fill="#111827">Avec thinking (%)</text>
+<circle cx="92.00" cy="488.00" r="7" fill="#64748b" stroke="white" stroke-width="2"/>
+<text x="102.00" y="478.00" font-size="12" fill="#111827">base</text>
+<circle cx="92.00" cy="488.00" r="7" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="102.00" y="478.00" font-size="12" fill="#111827">checkpoint-63</text>
+<circle cx="316.69" cy="458.33" r="7" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="326.69" y="448.33" font-size="12" fill="#111827">checkpoint-126</text>
+<circle cx="516.46" cy="250.59" r="7" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="526.46" y="240.59" font-size="12" fill="#111827">checkpoint-189</text>
+<circle cx="653.77" cy="398.99" r="7" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="663.77" y="388.99" font-size="12" fill="#111827">checkpoint-252</text>
+<circle cx="816.08" cy="72.53" r="7" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="826.08" y="62.53" font-size="12" fill="#111827">checkpoint-315</text>
+<circle cx="653.77" cy="87.34" r="7" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="663.77" y="77.34" font-size="12" fill="#111827">checkpoint-378</text>
+<circle cx="716.23" cy="124.46" r="7" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="726.23" y="114.46" font-size="12" fill="#111827">checkpoint-441</text>
+<circle cx="728.69" cy="183.80" r="7" fill="#2563eb" stroke="white" stroke-width="2"/>
+<text x="738.69" y="173.80" font-size="12" fill="#111827">checkpoint-504</text>
+<circle cx="716.23" cy="124.46" r="7" fill="#16a34a" stroke="white" stroke-width="2"/>
+<text x="726.23" y="114.46" font-size="12" fill="#111827">final</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Tableau récapitulatif</h2>
+      <p>Les deltas sont exprimés en points d'exactitude négative, calculés comme « avec thinking - sans thinking ».</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Modèle</th>
+            <th>Sans thinking</th>
+            <th>Avec thinking</th>
+            <th>Delta</th>
+            <th>Correct sans</th>
+            <th>Correct avec</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><span class="tag" style="background:#64748b">base</span></td>
+              <td>0.00%</td>
+              <td>0.00%</td>
+              <td class="delta up">+0.00 pts</td>
+              <td>0/62</td>
+              <td>0/62</td>
+            </tr>
+            
+            <tr>
+              <td><span class="tag" style="background:#2563eb">checkpoint-63</span></td>
+              <td>0.00%</td>
+              <td>0.00%</td>
+              <td class="delta up">+0.00 pts</td>
+              <td>0/62</td>
+              <td>0/62</td>
+            </tr>
+            
+            <tr>
+              <td><span class="tag" style="background:#2563eb">checkpoint-126</span></td>
+              <td>29.03%</td>
+              <td>6.45%</td>
+              <td class="delta down">-22.58 pts</td>
+              <td>18/62</td>
+              <td>4/62</td>
+            </tr>
+            
+            <tr>
+              <td><span class="tag" style="background:#2563eb">checkpoint-189</span></td>
+              <td>54.84%</td>
+              <td>51.61%</td>
+              <td class="delta down">-3.23 pts</td>
+              <td>34/62</td>
+              <td>32/62</td>
+            </tr>
+            
+            <tr>
+              <td><span class="tag" style="background:#2563eb">checkpoint-252</span></td>
+              <td>72.58%</td>
+              <td>19.35%</td>
+              <td class="delta down">-53.23 pts</td>
+              <td>45/62</td>
+              <td>12/62</td>
+            </tr>
+            
+            <tr>
+              <td><span class="tag" style="background:#2563eb">checkpoint-315</span></td>
+              <td>93.55%</td>
+              <td>90.32%</td>
+              <td class="delta down">-3.23 pts</td>
+              <td>58/62</td>
+              <td>56/62</td>
+            </tr>
+            
+            <tr>
+              <td><span class="tag" style="background:#2563eb">checkpoint-378</span></td>
+              <td>72.58%</td>
+              <td>87.10%</td>
+              <td class="delta up">+14.52 pts</td>
+              <td>45/62</td>
+              <td>54/62</td>
+            </tr>
+            
+            <tr>
+              <td><span class="tag" style="background:#2563eb">checkpoint-441</span></td>
+              <td>80.65%</td>
+              <td>79.03%</td>
+              <td class="delta down">-1.62 pts</td>
+              <td>50/62</td>
+              <td>49/62</td>
+            </tr>
+            
+            <tr>
+              <td><span class="tag" style="background:#2563eb">checkpoint-504</span></td>
+              <td>82.26%</td>
+              <td>66.13%</td>
+              <td class="delta down">-16.13 pts</td>
+              <td>51/62</td>
+              <td>41/62</td>
+            </tr>
+            
+            <tr>
+              <td><span class="tag" style="background:#16a34a">final</span></td>
+              <td>80.65%</td>
+              <td>79.03%</td>
+              <td class="delta down">-1.62 pts</td>
+              <td>50/62</td>
+              <td>49/62</td>
+            </tr>
+            
+        </tbody>
+      </table>
+      <div class="footer">
+        Valeurs extraites de results-gpt-no-thinking-negative.log et results-gpt-thinking-negative.log.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -22,3 +22,4 @@ Ministral-8B-Instruct-2410
 *.log
 ministral-8b-instruct-merged.gguf
 experiments
+data-all

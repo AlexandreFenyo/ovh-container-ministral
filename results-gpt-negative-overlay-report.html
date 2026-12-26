@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Courbes négatives superposées</title>
+  <style>
+    :root {
+      --bg: #08101d;
+      --panel: rgba(15, 23, 42, 0.86);
+      --panel-2: rgba(15, 23, 42, 0.96);
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --border: #26324f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.26), transparent 34%),
+        radial-gradient(circle at top right, rgba(239, 68, 68, 0.18), transparent 30%),
+        linear-gradient(180deg, #050913 0, var(--bg) 56%, #050913 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .wrap {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 32px 20px 44px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      color: var(--muted);
+      max-width: 1300px;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+    .section {
+      margin-top: 18px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+    }
+    .section p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .svg-wrap {
+      overflow: auto;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
+    }
+    .footer {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Courbes négatives superposées</h1>
+    <div class="subtitle">
+      Bleu: la courbe de <strong>results-gpt-no-thinking-negative.log</strong>. Rouge: la courbe de <strong>results-gpt-thinking-negative.log</strong>.
+      Orange: la courbe <strong>Exactitude négative</strong> extraite de <strong>results4-results5-report.html</strong>.
+      Les abscisses suivent le numéro du checkpoint, avec <strong>base=0</strong> et <strong>final</strong> placé après le dernier checkpoint numérique.
+    </div>
+    <div class="section">
+      <div class="svg-wrap">
+        <svg viewBox="0 0 1600 620" role="img" aria-label="Courbes de validation négative par checkpoint">
+<rect x="0" y="0" width="100%" height="100%" fill="white"/>
+<text x="18" y="28" font-size="24" font-weight="700" fill="#111827">Courbes par checkpoint</text>
+<text x="18" y="50" font-size="13" fill="#6b7280">Ordre numérique des checkpoints: base=0, puis les numéros de checkpoint, et final en dernier.</text>
+<line x1="96.00" y1="32" x2="96.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="96.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 96.00,588)">base</text>
+<line x1="131.28" y1="32" x2="131.28" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="131.28" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 131.28,588)">63</text>
+<line x1="166.00" y1="32" x2="166.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="166.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 166.00,588)">125</text>
+<line x1="166.56" y1="32" x2="166.56" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="166.56" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 166.56,588)">126</text>
+<line x1="201.84" y1="32" x2="201.84" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="201.84" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 201.84,588)">189</text>
+<line x1="236.00" y1="32" x2="236.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="236.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 236.00,588)">250</text>
+<line x1="237.12" y1="32" x2="237.12" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="237.12" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 237.12,588)">252</text>
+<line x1="272.40" y1="32" x2="272.40" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="272.40" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 272.40,588)">315</text>
+<line x1="306.00" y1="32" x2="306.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="306.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 306.00,588)">375</text>
+<line x1="307.68" y1="32" x2="307.68" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="307.68" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 307.68,588)">378</text>
+<line x1="342.96" y1="32" x2="342.96" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="342.96" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 342.96,588)">441</text>
+<line x1="376.00" y1="32" x2="376.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="376.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 376.00,588)">500</text>
+<line x1="378.24" y1="32" x2="378.24" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="378.24" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 378.24,588)">504</text>
+<line x1="413.52" y1="32" x2="413.52" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="413.52" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 413.52,588)">567</text>
+<line x1="446.00" y1="32" x2="446.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="446.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 446.00,588)">625</text>
+<line x1="516.00" y1="32" x2="516.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="516.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 516.00,588)">750</text>
+<line x1="586.00" y1="32" x2="586.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="586.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 586.00,588)">875</text>
+<line x1="656.00" y1="32" x2="656.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="656.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 656.00,588)">1000</text>
+<line x1="726.00" y1="32" x2="726.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="726.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 726.00,588)">1125</text>
+<line x1="796.00" y1="32" x2="796.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="796.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 796.00,588)">1250</text>
+<line x1="866.00" y1="32" x2="866.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="866.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 866.00,588)">1375</text>
+<line x1="936.00" y1="32" x2="936.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="936.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 936.00,588)">1500</text>
+<line x1="1006.00" y1="32" x2="1006.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1006.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 1006.00,588)">1625</text>
+<line x1="1076.00" y1="32" x2="1076.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1076.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 1076.00,588)">1750</text>
+<line x1="1146.00" y1="32" x2="1146.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1146.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 1146.00,588)">1875</text>
+<line x1="1216.00" y1="32" x2="1216.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1216.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 1216.00,588)">2000</text>
+<line x1="1286.00" y1="32" x2="1286.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1286.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 1286.00,588)">2125</text>
+<line x1="1356.00" y1="32" x2="1356.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1356.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 1356.00,588)">2250</text>
+<line x1="1426.00" y1="32" x2="1426.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1426.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 1426.00,588)">2375</text>
+<line x1="1496.00" y1="32" x2="1496.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1496.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 1496.00,588)">2500</text>
+<line x1="1566.00" y1="32" x2="1566.00" y2="520" stroke="#e5e7eb" stroke-width="1"/>
+<text x="1566.00" y="588" text-anchor="middle" font-size="10" fill="#374151" transform="rotate(-30 1566.00,588)">2625</text>
+<line x1="96" y1="520.00" x2="1566" y2="520.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="84" y="524.00" text-anchor="end" font-size="11" fill="#6b7280">0%</text>
+<line x1="96" y1="398.00" x2="1566" y2="398.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="84" y="402.00" text-anchor="end" font-size="11" fill="#6b7280">25%</text>
+<line x1="96" y1="276.00" x2="1566" y2="276.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="84" y="280.00" text-anchor="end" font-size="11" fill="#6b7280">50%</text>
+<line x1="96" y1="154.00" x2="1566" y2="154.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="84" y="158.00" text-anchor="end" font-size="11" fill="#6b7280">75%</text>
+<line x1="96" y1="32.00" x2="1566" y2="32.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="84" y="36.00" text-anchor="end" font-size="11" fill="#6b7280">100%</text>
+<line x1="96" y1="520" x2="1566" y2="520" stroke="#111827" stroke-width="1.5"/>
+<line x1="96" y1="32" x2="96" y2="520" stroke="#111827" stroke-width="1.5"/>
+<text x="831.00" y="608" text-anchor="middle" font-size="13" fill="#374151">Checkpoint (numéro)</text>
+<text transform="translate(18 276.00) rotate(-90)" text-anchor="middle" font-size="13" fill="#374151">Exactitude négative (%)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="3.5" points="96.00,520.00 131.28,520.00 166.56,378.33 201.84,252.38 237.12,165.81 272.40,63.48 307.68,165.81 342.96,126.43 378.24,118.57 413.52,126.43"/>
+<circle cx="96.00" cy="520.00" r="5.4" fill="#2563eb" stroke="white" stroke-width="2"/>
+<circle cx="131.28" cy="520.00" r="5.4" fill="#2563eb" stroke="white" stroke-width="2"/>
+<circle cx="166.56" cy="378.33" r="5.4" fill="#2563eb" stroke="white" stroke-width="2"/>
+<circle cx="201.84" cy="252.38" r="5.4" fill="#2563eb" stroke="white" stroke-width="2"/>
+<circle cx="237.12" cy="165.81" r="5.4" fill="#2563eb" stroke="white" stroke-width="2"/>
+<circle cx="272.40" cy="63.48" r="5.4" fill="#2563eb" stroke="white" stroke-width="2"/>
+<circle cx="307.68" cy="165.81" r="5.4" fill="#2563eb" stroke="white" stroke-width="2"/>
+<circle cx="342.96" cy="126.43" r="5.4" fill="#2563eb" stroke="white" stroke-width="2"/>
+<circle cx="378.24" cy="118.57" r="5.4" fill="#2563eb" stroke="white" stroke-width="2"/>
+<circle cx="413.52" cy="126.43" r="5.4" fill="#2563eb" stroke="white" stroke-width="2"/>
+<polyline fill="none" stroke="#ef4444" stroke-width="3.5" points="96.00,520.00 131.28,520.00 166.56,488.52 201.84,268.14 237.12,425.57 272.40,79.24 307.68,94.95 342.96,134.33 378.24,197.29 413.52,134.33"/>
+<circle cx="96.00" cy="520.00" r="5.4" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="131.28" cy="520.00" r="5.4" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="166.56" cy="488.52" r="5.4" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="201.84" cy="268.14" r="5.4" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="237.12" cy="425.57" r="5.4" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="272.40" cy="79.24" r="5.4" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="307.68" cy="94.95" r="5.4" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="342.96" cy="134.33" r="5.4" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="378.24" cy="197.29" r="5.4" fill="#ef4444" stroke="white" stroke-width="2"/>
+<circle cx="413.52" cy="134.33" r="5.4" fill="#ef4444" stroke="white" stroke-width="2"/>
+<polyline fill="none" stroke="#f59e0b" stroke-width="3.5" points="96.00,520.00 166.00,425.57 236.00,181.57 306.00,87.10 376.00,102.86 446.00,55.62 516.00,79.24 586.00,118.57 656.00,71.33 726.00,134.33 796.00,126.43 866.00,110.71 936.00,126.43 1006.00,118.57 1076.00,118.57 1146.00,110.71 1216.00,110.71 1286.00,118.57 1356.00,118.57 1426.00,126.43 1496.00,118.57 1566.00,118.57"/>
+<circle cx="96.00" cy="520.00" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="166.00" cy="425.57" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="236.00" cy="181.57" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="306.00" cy="87.10" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="376.00" cy="102.86" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="446.00" cy="55.62" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="516.00" cy="79.24" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="586.00" cy="118.57" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="656.00" cy="71.33" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="726.00" cy="134.33" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="796.00" cy="126.43" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="866.00" cy="110.71" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="936.00" cy="126.43" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="1006.00" cy="118.57" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="1076.00" cy="118.57" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="1146.00" cy="110.71" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="1216.00" cy="110.71" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="1286.00" cy="118.57" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="1356.00" cy="118.57" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="1426.00" cy="126.43" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="1496.00" cy="118.57" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<circle cx="1566.00" cy="118.57" r="5.4" fill="#f59e0b" stroke="white" stroke-width="2"/>
+<rect x="1220" y="20" width="320" height="86" rx="14" fill="rgba(255,255,255,0.92)" stroke="#e5e7eb"/>
+<circle cx="18" cy="50" r="6" fill="#2563eb"/>
+<text x="32" y="54" font-size="13" fill="#111827">Sans thinking</text>
+<circle cx="165" cy="50" r="6" fill="#ef4444"/>
+<text x="179" y="54" font-size="13" fill="#111827">Avec thinking</text>
+<circle cx="308" cy="50" r="6" fill="#f59e0b"/>
+<text x="322" y="54" font-size="13" fill="#111827">Exp. négatif</text>
+</svg>
+      </div>
+      <div class="footer">Rapport généré à partir de results-gpt-negative-comparison.html et results4-results5-report.html.</div>
+    </div>
+  </div>
+</body>
+</html>
